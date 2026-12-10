@@ -129,19 +129,24 @@ describe('ProjectsSection', () => {
     expect(within(p).getByRole('button', { name: 'Watch the Number Slayers video' })).toBeInTheDocument()
   })
 
-  it('shows Pickleball 2079’s card exactly, with no links', () => {
+  it('shows Pickleball 2079’s card exactly, with its Live link and no Code', () => {
     render(<ProjectsSection />)
     const p = panel('pickleball-2079')
     expect(p.querySelector('p')?.textContent).toBe('Exhibit 05')
     expect(within(p).getByRole('heading', { level: 3, hidden: true }).textContent).toBe('Pickleball 2079')
     expect(
       within(p).getByText(
-        'Wacky arcade pickleball from the year 2079, in development. Two-on-two against the CPU on a deterministic 60 Hz sim that replays bit-exact, a cast of voxel critters and kitchen objects, and players who explode when the ball hits them.',
+        'Wacky arcade pickleball from the year 2079. Two-on-two against the CPU on a deterministic 60 Hz sim that replays bit-exact, a cast of voxel critters and kitchen objects, and players who explode when the ball hits them.',
       ),
     ).toBeInTheDocument()
     expect(visibleText(within(p).getByText('Built with:', { exact: false }).parentElement!)).toBe('TypeScript · three.js · Vite · Deterministic sim')
     expect(within(p).getByText('Displayed on a portable colour set, c. 1986.')).toBeInTheDocument()
-    expect(within(p).queryAllByRole('link', { hidden: true })).toHaveLength(0)
+    const links = within(p).getAllByRole('link', { hidden: true })
+    expect(links).toHaveLength(1)
+    expect(links[0]).toHaveAccessibleName('Live (opens in a new tab)')
+    expect(links[0]).toHaveAttribute('href', 'https://pickleball2079.com')
+    expect(links[0]).toHaveAttribute('target', '_blank')
+    expect(links[0]).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
   it('links Live and Code out in a new tab, and the Jelly Resume’s Live in this one', () => {

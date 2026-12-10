@@ -70,7 +70,8 @@
     "year": 2026,
     "tv": "portable",
     "set": "a portable colour set, c. 1986",
-    "description": "Wacky arcade pickleball from the year 2079, in development. Two-on-two against the CPU on a deterministic 60 Hz sim that replays bit-exact, a cast of voxel critters and kitchen objects, and players who explode when the ball hits them.",
+    "description": "Wacky arcade pickleball from the year 2079. Two-on-two against the CPU on a deterministic 60 Hz sim that replays bit-exact, a cast of voxel critters and kitchen objects, and players who explode when the ball hits them.",
+    "liveUrl": "https://pickleball2079.com",
     "techStack": [
       "TypeScript",
       "three.js",

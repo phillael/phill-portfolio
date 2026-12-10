@@ -61,7 +61,7 @@ describe('Data Architecture', () => {
       expect(projectsData.find((p) => p.id === 'jelly-resume')?.liveUrl).toBe('/resume')
     })
 
-    it('includes Pickleball 2079 on a portable set, with no links (a private repo)', () => {
+    it('includes Pickleball 2079 on a portable set, with its Live link and no Code (a private repo)', () => {
       const pickleball = projectsData.find((p) => p.id === 'pickleball-2079') as Project | undefined
       expect(pickleball).toMatchObject({
         title: 'Pickleball 2079',
@@ -70,7 +70,7 @@ describe('Data Architecture', () => {
         set: 'a portable colour set, c. 1986',
         techStack: ['TypeScript', 'three.js', 'Vite', 'Deterministic sim'],
       })
-      expect(pickleball?.liveUrl).toBeUndefined()
+      expect(pickleball?.liveUrl).toBe('https://pickleball2079.com')
       expect(pickleball?.repoUrl).toBeUndefined()
     })
 

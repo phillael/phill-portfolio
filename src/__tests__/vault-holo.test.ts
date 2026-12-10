@@ -159,7 +159,8 @@ describe('the hologram', () => {
     expect(live.hasAttribute('target')).toBe(false)
     expect(live.getAttribute('aria-label')).toBe('Live')
     btn('close').click()
-    open(projects.find((p) => p.id === 'pickleball-2079')!)
+    // every exhibit has a Live link today: one without
+    open({ ...jelly, liveUrl: undefined })
     expect(btn('live').hidden).toBe(true)
   })
 
